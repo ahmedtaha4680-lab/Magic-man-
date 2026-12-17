@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #0b0714;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: "Cairo", system-ui, sans-serif;
+}
+
+.font-fantasy {
+  font-family: "Cinzel", "Cairo", serif;
+}
+
+.medallion {
+  position: relative;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #4a3a63 0%, #1a1226 70%);
+  border: 2px solid #8a6a2f;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.medallion.active {
+  border-color: #ffd36b;
+  transform: scale(1.22);
+  box-shadow: 0 0 18px var(--glow, #ffb347), 0 0 6px var(--glow, #ffb347), inset 0 0 10px rgba(255, 220, 140, 0.35);
+}
+.medallion.selected {
+  border-color: #e9c46a;
+}
+
+.vignette {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(20, 8, 30, 0.38) 100%);
+}
+
+@keyframes hurtflash {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.hurt-flash {
+  animation: hurtflash 0.5s ease-out forwards;
+  background: radial-gradient(ellipse at center, rgba(255, 0, 0, 0) 30%, rgba(200, 0, 0, 0.8) 100%);
+}
+
+@keyframes bannerpop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+.banner-pop {
+  animation: bannerpop 2.8s ease-out forwards;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.floaty {
+  animation: floaty 3s ease-in-out infinite;
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #fff3c4 0%, #ffc857 45%, #d98a1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(60, 20, 0, 0.7)) drop-shadow(0 0 14px rgba(255, 150, 40, 0.5));
+}
+
+.btn-magic {
+  background: linear-gradient(180deg, #ffcf6a 0%, #e8902c 100%);
+  color: #2a1204;
+  font-weight: 800;
+  border-radius: 14px;
+  box-shadow: 0 6px 0 #8a4a10, 0 10px 24px rgba(255, 140, 30, 0.35);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-magic:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #8a4a10, 0 4px 12px rgba(255, 140, 30, 0.35);
+}
+.btn-ghost {
+  background: rgba(30, 20, 50, 0.75);
+  border: 1.5px solid rgba(255, 210, 120, 0.5);
+  color: #ffe9b8;
+  font-weight: 700;
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.spell-caption {
+  text-shadow: 0 0 6px #000, 0 1px 2px #000;
+}
+
+.reticle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 12px var(--rc, #fff), inset 0 0 8px var(--rc, #fff);
+  pointer-events: none;
+  will-change: transform;
+}
+.reticle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 9999px;
+  background: var(--rc, #fff);
+}
